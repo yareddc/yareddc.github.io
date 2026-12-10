@@ -14,11 +14,11 @@
 // ─────────────────────────────────────────────────────────────
 
 window.PORTFOLIO = {
-  name: "Your Name",                     // TODO: your name
-  role: "AI Solutions Engineer",
+  name: "Merih Tesfamariam",
+  role: "Network Systems Engineer · AI Solutions",
   intro:
-    "I build AI-powered tools that run in production: autonomous agents, " +
-    "workflow automation, and full-stack apps with LLMs inside them.",
+    "I'm a network systems engineer who builds AI-powered tools that run in production: " +
+    "autonomous agents, network and workflow automation, and full-stack apps with LLMs inside them.",
   contact: {
     email: "",                           // TODO: a contact email (optional)
     github: "https://github.com/yareddc",
