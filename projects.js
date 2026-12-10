@@ -49,7 +49,7 @@ window.PORTFOLIO = {
         "backend on Cloud Run.",
       tags: ["React", "Capacitor", "Node.js", "Gemini", "Cloud Run", "Firebase"],
       category: "Apps",
-      links: { repo: "https://github.com/yareddc/ChromaSnap-ai" },
+      links: {},                          // repo is private
       featured: true,
     },
     {
@@ -60,7 +60,7 @@ window.PORTFOLIO = {
         "translator so dispatchers and drivers can work across languages.",
       tags: ["FastAPI", "Expo", "React", "Translation"],
       category: "Apps",
-      links: { repo: "https://github.com/yareddc/helmsat_Dispatch_AI" },
+      links: {},                          // repo is private
       featured: true,
     },
     {
