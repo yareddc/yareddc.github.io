@@ -20,7 +20,7 @@ window.PORTFOLIO = {
     "I'm a network systems engineer who builds AI-powered tools that run in production: " +
     "autonomous agents, network and workflow automation, and full-stack apps with LLMs inside them.",
   contact: {
-    email: "",                           // TODO: a contact email (optional)
+    email: "helmsat64@gmail.com",
     github: "https://github.com/yareddc",
     linkedin: "",                        // TODO: your LinkedIn URL (optional)
   },
