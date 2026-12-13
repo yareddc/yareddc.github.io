@@ -8,7 +8,7 @@
 //   summary   – 1–3 sentences: the problem and what you built
 //   tags      – tech used (shown as chips and used by the filter)
 //   category  – one of the filter buttons, e.g. "AI agents", "Apps", "Automation"
-//   links     – any of { repo, demo, writeup } (leave out the ones you don't have)
+//   links     – any of { repo, demo, writeup, store } (leave out the ones you don't have)
 //   featured  – true to show it in the top "Featured" section
 //   year      – optional
 // ─────────────────────────────────────────────────────────────
@@ -39,6 +39,43 @@ window.PORTFOLIO = {
       links: {},                          // TODO: add repo / write-up link
       featured: true,
       year: 2026,
+    },
+    {
+      title: "ConfigDiff Guard",
+      tagline: "Offline preflight review for network config changes",
+      summary:
+        "Compares current and proposed router/switch configs and flags high-risk changes " +
+        "(shutdowns, default routes, AAA, ACLs, routing, VLANs/VRFs, management plane) before the " +
+        "maintenance window. Redacts secrets and writes a review-ready Markdown/JSON report. " +
+        "Sold on Gumroad, with a free Lite edition.",
+      tags: ["Python", "Network change mgmt", "Cisco IOS", "Offline"],
+      category: "Networking",
+      links: { store: "https://helmsat.gumroad.com/l/configdiff-guard" },
+      featured: true,
+      year: 2026,
+    },
+    {
+      title: "Network Guardian",
+      tagline: "Offline troubleshooting companion for enterprise networks",
+      summary:
+        "Turns an inventory and telemetry snapshot into a topology map, prioritized findings and " +
+        "ranked root-cause candidates down to site, floor and rack. Passive analysis opens no " +
+        "sockets; optional proactive checks are bounded to authorized private CIDRs. Windows desktop app.",
+      tags: ["Python", "Topology", "Root-cause analysis", "Desktop app"],
+      category: "Networking",
+      links: { store: "https://helmsat.gumroad.com/l/configdiff-guard" },
+      year: 2026,
+    },
+    {
+      title: "Cisco Routing Labs",
+      tagline: "BGP, IP SLA and policy-based routing walkthroughs",
+      summary:
+        "Hands-on Cisco IOS labs: eBGP with MD5 auth, BGP/OSPF/EIGRP redistribution, steering a " +
+        "neighbor's best path with BGP origin, tracked and floating static routes, and PBR. " +
+        "Plus a Python SFTP transfer script with SHA-256 verification.",
+      tags: ["Cisco IOS", "BGP", "OSPF", "EIGRP", "PBR", "Python"],
+      category: "Networking",
+      links: { repo: "https://github.com/yareddc/cisco-routing-labs" },
     },
     {
       title: "ChromaSnap",
@@ -119,7 +156,7 @@ window.PORTFOLIO = {
       tagline: "MPLS network configuration automation",
       summary: "Scripts that configure and verify MPLS routers over SSH with Paramiko.",
       tags: ["Python", "Paramiko", "Networking"],
-      category: "Automation",
+      category: "Networking",
       links: {},
     },
   ],

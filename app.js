@@ -30,7 +30,7 @@
   }
 
   // Cards
-  const LINK_LABELS = { demo: "Live demo", repo: "Code", writeup: "Write-up" };
+  const LINK_LABELS = { demo: "Live demo", repo: "Code", writeup: "Write-up", store: "Get it on Gumroad" };
 
   function card(p) {
     const c = el("article", "card");
@@ -47,7 +47,7 @@
     c.append(tags);
 
     const links = el("div", "links");
-    for (const key of ["demo", "repo", "writeup"]) {
+    for (const key of ["demo", "store", "repo", "writeup"]) {
       const href = p.links && p.links[key];
       if (!href) continue;
       const a = el("a", null, `${LINK_LABELS[key]} →`);
