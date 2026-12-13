@@ -6,6 +6,10 @@ A static, single-page portfolio. No build step, no dependencies.
 
 Edit `projects.js` only. Each entry in `projects` becomes a card. Set `featured: true` to show it at the top, and add any of `repo`, `demo` or `writeup` under `links`.
 
+## Update the resume
+
+Edit `resume.js`. It feeds the Experience section on the page and `resume.html`, the printable version. Then rebuild `resume.pdf` (the command is at the top of `resume.js`). Keep the phone number and street address out: this site is public.
+
 ## Preview locally
 
 Open `index.html` in a browser, or run:

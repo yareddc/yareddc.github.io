@@ -76,3 +76,26 @@ h2 { font-size: 1.35rem; margin: 0 0 20px; }
 .muted { color: var(--muted); font-weight: 400; font-style: italic; }
 
 footer { padding: 48px 24px; color: var(--muted); font-size: .85rem; }
+
+/* Experience / resume */
+.resume-summary { max-width: 760px; color: var(--muted); margin: 0 0 24px; }
+.timeline { border-left: 2px solid var(--border); padding-left: 22px; display: grid; gap: 22px; margin-bottom: 36px; }
+.job { position: relative; }
+.job::before { content: ""; position: absolute; left: -29px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.job h3 { margin: 0; font-size: 1.05rem; }
+.job-org { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.job-dates { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.job-bullets { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: .92rem; }
+.job-bullets li { margin: 2px 0; }
+.resume-cols { display: grid; gap: 32px; grid-template-columns: 3fr 2fr; }
+@media (max-width: 760px) { .resume-cols { grid-template-columns: 1fr; } }
+.sub-head { font-size: 1rem; margin: 0 0 12px; }
+.skills { margin: 0; display: grid; grid-template-columns: 100px 1fr; gap: 8px 12px; }
+.skills dt { color: var(--muted); font-size: .85rem; font-weight: 600; padding-top: 2px; }
+.skills dd { margin: 0; }
+.skills .tags { margin: 0; }
+.education { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.education li { display: grid; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; }
+.education span { color: var(--muted); font-size: .9rem; }
+.education .year { font-size: .8rem; }

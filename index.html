@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio</title>
   <meta name="description" content="AI solutions portfolio: agents, automation and apps.">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="hero">
@@ -30,13 +30,33 @@
       </div>
       <div class="grid" id="all"></div>
     </section>
+
+    <section id="experience-section">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
+      </div>
+      <p class="resume-summary" id="resume-summary"></p>
+      <div class="timeline" id="experience"></div>
+      <div class="resume-cols">
+        <div>
+          <h3 class="sub-head">Skills</h3>
+          <dl class="skills" id="skills"></dl>
+        </div>
+        <div>
+          <h3 class="sub-head">Education</h3>
+          <ul class="education" id="education"></ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap">
     <p id="footer"></p>
   </footer>
 
-  <script src="projects.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="projects.js?v=5"></script>
+  <script src="resume.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume</title>
+  <style>
+    @page { size: Letter; margin: 0.5in 0.6in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #15191e; font: 10pt/1.36 "Segoe UI", Inter, system-ui, sans-serif; background: #fff; }
+    main { max-width: 7.4in; margin: 0 auto; padding: 24px 0; }
+    @media print { main { padding: 0; } }
+    a { color: #2457c5; text-decoration: none; }
+    h1 { font-size: 22pt; margin: 0; letter-spacing: -.01em; }
+    .role { color: #2457c5; font-weight: 600; margin: 2px 0 4px; }
+    .meta { color: #5b6673; font-size: 9.5pt; }
+    .meta span + span::before { content: " · "; }
+    h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .08em; color: #2457c5;
+         border-bottom: 1px solid #e3e7ed; padding-bottom: 3px; margin: 16px 0 8px; break-after: avoid; }
+    p { margin: 0; }
+    .job { margin-bottom: 9px; }
+    .job-head, .job .sub { break-after: avoid; }
+    .job-head { display: flex; justify-content: space-between; gap: 12px; }
+    .job-head b { font-size: 10.5pt; }
+    .job-head span, .sub { color: #5b6673; font-size: 9.5pt; }
+    ul { margin: 3px 0 0; padding-left: 16px; }
+    li { margin: 1px 0; }
+    .edu { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .skills { display: grid; grid-template-columns: 90px 1fr; gap: 3px 10px; font-size: 9.5pt; }
+    .skills b { color: #5b6673; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main id="resume"></main>
+  <script src="projects.js?v=5"></script>
+  <script src="resume.js?v=5"></script>
+  <script>
+    (function () {
+      const p = window.PORTFOLIO, r = window.RESUME, root = document.getElementById("resume");
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      };
+      const link = (href, text) => { const a = el("a", null, text); a.href = href; return a; };
+
+      document.title = `${p.name} · Resume`;
+      root.append(el("h1", null, p.name), el("p", "role", p.role));
+      const meta = el("p", "meta");
+      const parts = [el("span", null, r.location)];
+      if (p.contact.email) { const s = el("span"); s.append(link(`mailto:${p.contact.email}`, p.contact.email)); parts.push(s); }
+      if (p.contact.github) { const s = el("span"); s.append(link(p.contact.github, p.contact.github.replace(/^https?:\/\//, ""))); parts.push(s); }
+      if (p.contact.linkedin) { const s = el("span"); s.append(link(p.contact.linkedin, p.contact.linkedin.replace(/^https?:\/\/(www\.)?/, ""))); parts.push(s); }
+      meta.append(...parts);
+      root.append(meta);
+
+      root.append(el("h2", null, "Summary"), el("p", null, r.summary));
+
+      root.append(el("h2", null, "Skills"));
+      const sk = el("div", "skills");
+      for (const s of r.skills) sk.append(el("b", null, s.group), el("span", null, s.items.join(", ")));
+      root.append(sk);
+
+      root.append(el("h2", null, "Education"));
+      for (const e of r.education) {
+        const row = el("div", "edu");
+        const left = el("div");
+        left.append(el("b", null, e.degree), document.createTextNode(` · ${e.school}`));
+        row.append(left, el("span", "sub", e.year));
+        root.append(row);
+      }
+      root.append(el("h2", null, "Experience"));
+      for (const j of r.experience) {
+        const job = el("div", "job");
+        const head = el("div", "job-head");
+        head.append(el("b", null, `${j.title}, ${j.org}`), el("span", null, j.dates));
+        job.append(head, el("p", "sub", j.place));
+        const ul = el("ul");
+        for (const b of j.bullets) ul.append(el("li", null, b));
+        job.append(ul);
+        root.append(job);
+      }
+
+    })();
+  </script>
+</body>
+</html>

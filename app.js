@@ -19,6 +19,7 @@
     ["GitHub", data.contact.github],
     ["LinkedIn", data.contact.linkedin],
     ["Email", data.contact.email && `mailto:${data.contact.email}`],
+    ["Resume", window.RESUME && "resume.pdf"],
   ];
   for (const [label, href] of contactLinks) {
     if (!href) continue;
@@ -83,6 +84,40 @@
     $("filters").append(b);
   }
   renderAll();
+
+  // Experience (from resume.js)
+  const r = window.RESUME;
+  if (r) {
+    const SHOWN = 4; // bullets per job on the page; the PDF has them all
+    $("resume-summary").textContent = r.summary;
+    for (const j of r.experience) {
+      const item = el("article", "job");
+      const head = el("div", "job-head");
+      const who = el("div");
+      who.append(el("h3", null, j.title), el("p", "job-org", `${j.org} · ${j.place}`));
+      head.append(who, el("span", "job-dates", j.dates));
+      item.append(head);
+      const ul = el("ul", "job-bullets");
+      for (const b of j.bullets.slice(0, SHOWN)) ul.append(el("li", null, b));
+      item.append(ul);
+      $("experience").append(item);
+    }
+    for (const s of r.skills) {
+      $("skills").append(el("dt", null, s.group));
+      const dd = el("dd");
+      const tags = el("ul", "tags");
+      for (const t of s.items) tags.append(el("li", null, t));
+      dd.append(tags);
+      $("skills").append(dd);
+    }
+    for (const e of r.education) {
+      const li = el("li");
+      li.append(el("b", null, e.degree), el("span", null, e.school), el("span", "year", e.year));
+      $("education").append(li);
+    }
+  } else {
+    $("experience-section").remove();
+  }
 
   $("footer").textContent = `© ${new Date().getFullYear()} ${data.name}`;
 })();
